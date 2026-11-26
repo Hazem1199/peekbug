@@ -1,58 +1,77 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PeekBug — 1-Line Feedback Widget for Agencies &amp; SaaS</title>
+  <title>PeekBug: 1-Line Feedback Widget with Screenshots for Agencies &amp; SaaS</title>
+  <meta name="description" content="Stop chasing screenshots on WhatsApp. One script tag (under 15KB), no visitor login. Get screenshot, URL, screen size and console errors in Slack or Telegram. Founding beta: 50% off for life." />
+  <link rel="canonical" href="https://peekbug.vercel.app/" />
+  <meta name="theme-color" content="#020617" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PeekBug" />
+  <meta property="og:title" content="PeekBug: 1-Line Feedback Widget for Agencies &amp; SaaS" />
+  <meta property="og:description" content="Clients click once to report a bug. You get the screenshot, URL, screen size and console errors in Slack or Telegram. 50% off for life in the founding beta." />
+  <meta property="og:url" content="https://peekbug.vercel.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PeekBug: 1-Line Feedback Widget for Agencies &amp; SaaS" />
+  <meta name="twitter:description" content="One script tag, under 15KB, no visitor login. Bug reports with screenshot and console errors in Slack or Telegram." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='800' text-anchor='middle' fill='%23020617' font-family='sans-serif'%3EPB%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PeekBug", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://peekbug.vercel.app/", "description": "A 1-line feedback widget under 15KB. Clients report bugs in one click and you get the screenshot, URL, screen size and console errors in Slack or Telegram. No visitor login.", "offers": {"@type": "Offer", "price": "9.50", "priceCurrency": "USD", "description": "Founding beta price per month, 50% off the regular $19/month"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do my clients or testers need to log in?", "acceptedAnswer": {"@type": "Answer", "text": "No. Visitors click the floating button and send a report. No account, no login."}}, {"@type": "Question", "name": "What does each report include?", "acceptedAnswer": {"@type": "Answer", "text": "A screenshot, the exact page URL, screen size, and recent JavaScript console errors, plus the note your client typed."}}, {"@type": "Question", "name": "How big is the script?", "acceptedAnswer": {"@type": "Answer", "text": "Under 15KB, added with one script tag, so it will not slow your client's site."}}, {"@type": "Question", "name": "Where do reports go?", "acceptedAnswer": {"@type": "Answer", "text": "Straight to Slack or Telegram, or any webhook."}}, {"@type": "Question", "name": "What sites does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "React, Vue, Next, WordPress, or plain HTML. If you can add a script tag, it works."}}, {"@type": "Question", "name": "What is the founding beta offer?", "acceptedAnswer": {"@type": "Answer", "text": "The first 20 agencies and indie devs get 50% off for life: $9.5/month instead of the regular $19/month. Join the waitlist to claim it."}}]}</script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-pop { animation: popIn 0.18s ease-out forwards; }
+    .hero-glow { background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(16,185,129,.18), transparent 70%); }
+    details summary::-webkit-details-marker { display:none; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
 
-  <!-- Minimal Navbar -->
   <header class="border-b border-slate-800/80 bg-slate-950/85 backdrop-blur sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
+      <a href="#top" class="flex items-center gap-2.5">
         <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-sm">PB</span>
         <span class="font-bold text-white tracking-tight">PeekBug</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="#demo" class="text-xs sm:text-sm text-slate-300 hover:text-white transition">Live Demo</a>
-        <a href="#waitlist" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-semibold transition">
-          Get 50% Off
-        </a>
-      </div>
+      </a>
+      <nav class="flex items-center gap-4" aria-label="Main">
+        <a href="#demo" class="hidden sm:inline text-sm text-slate-300 hover:text-white transition">Live Demo</a>
+        <a href="#how" class="hidden sm:inline text-sm text-slate-300 hover:text-white transition">How it works</a>
+        <a href="#faq" class="hidden sm:inline text-sm text-slate-300 hover:text-white transition">FAQ</a>
+        <a href="#waitlist" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-semibold transition">Get 50% Off</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-5xl mx-auto px-4 pt-12 pb-10 text-center">
-    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 mb-5">
+  <main id="top">
+  <section class="hero-glow">
+   <div class="max-w-5xl mx-auto px-4 pt-14 pb-10 text-center">
+    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 mb-6">
       Founding Beta · 50% Lifetime Discount ($9.5/mo instead of $19)
     </span>
-    <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-3xl mx-auto mb-4">
-      Stop chasing client screenshots over WhatsApp &amp; email.
+    <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.1] max-w-3xl mx-auto mb-5">
+      Stop chasing client screenshots over <span class="text-emerald-400">WhatsApp &amp; email.</span>
     </h1>
-    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-7 leading-relaxed">
-      Paste one <code class="text-emerald-300 font-mono text-sm">&lt;script&gt;</code> tag (&lt;15KB). Clients click once to report a bug—and you get the <strong class="text-white font-semibold">screenshot, exact URL, screen size, and console errors</strong> straight in Slack or Telegram.
+    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+      Paste one <code class="text-emerald-300 font-mono text-sm">&lt;script&gt;</code> tag (&lt;15KB). Clients click once to report a bug, no login needed. You get the <strong class="text-white font-semibold">screenshot, exact URL, screen size, and console errors</strong> straight in Slack or Telegram.
     </p>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <a href="#waitlist" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
-        Claim 50% Lifetime Discount →
-      </a>
-      <button id="btn-hero-try" type="button" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-medium text-sm transition">
-        Try the Widget Now
-      </button>
+      <a href="#waitlist" class="inline-block px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">Claim 50% Lifetime Discount →</a>
+      <button id="btn-hero-try" type="button" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-medium text-sm transition">Try the Widget Now</button>
+    </div>
+    <p class="text-xs text-slate-500 mt-4">Free to join the waitlist. First 20 spots get the lifetime price.</p>
+   </div>
+  </section>
+
+  <!-- Social proof placeholder: replace with real logos/quotes once available -->
+  <section class="max-w-5xl mx-auto px-4 pb-4" aria-label="Social proof">
+    <div class="rounded-xl border border-dashed border-slate-700 bg-slate-900/30 p-5 text-center">
+      <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">[PLACEHOLDER] Trusted by agencies &amp; indie devs</p>
+      <p class="text-sm text-slate-500">Logos and testimonials will appear here once beta users approve them. [Waitlist count: XX]</p>
     </div>
   </section>
 
@@ -108,29 +127,33 @@
     </div>
   </section>
 
-  <!-- 3 Value Highlights -->
-  <section class="max-w-5xl mx-auto px-4 py-6">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-4">
-        <div class="text-sm font-semibold text-white mb-1">5-Second Install</div>
-        <p class="text-xs text-slate-400 leading-relaxed">Works on React, Vue, Next, WordPress, or plain HTML with a single script tag.</p>
-      </div>
-      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-4">
-        <div class="text-sm font-semibold text-white mb-1">Full Technical Context</div>
-        <p class="text-xs text-slate-400 leading-relaxed">Auto-captures screenshot, page URL, viewport size, and recent JS console errors.</p>
-      </div>
-      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-4">
-        <div class="text-sm font-semibold text-white mb-1">No Bloated Dashboard</div>
-        <p class="text-xs text-slate-400 leading-relaxed">Pushes directly to Slack, Telegram, or any Webhook—at a fraction of Marker.io's price.</p>
-      </div>
+  <section class="max-w-5xl mx-auto px-4 py-12" id="benefits">
+    <h2 class="text-2xl sm:text-3xl font-bold text-white text-center mb-2">Everything you need to fix bugs faster</h2>
+    <p class="text-sm text-slate-400 text-center mb-8">No bloated dashboard. Just the context your team needs.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-5"><div class="h-9 w-9 rounded-lg bg-emerald-500/10 text-emerald-300 flex items-center justify-center mb-3 text-lg" aria-hidden="true">⚡</div><h3 class="text-sm font-semibold text-white mb-1">5-Second Install</h3><p class="text-xs text-slate-400 leading-relaxed">Works on React, Vue, Next, WordPress, or plain HTML with a single script tag.</p></div>
+      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-5"><div class="h-9 w-9 rounded-lg bg-emerald-500/10 text-emerald-300 flex items-center justify-center mb-3 text-lg" aria-hidden="true">🪶</div><h3 class="text-sm font-semibold text-white mb-1">Under 15KB</h3><p class="text-xs text-slate-400 leading-relaxed">Tiny script that will not slow your client's site.</p></div>
+      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-5"><div class="h-9 w-9 rounded-lg bg-emerald-500/10 text-emerald-300 flex items-center justify-center mb-3 text-lg" aria-hidden="true">🔓</div><h3 class="text-sm font-semibold text-white mb-1">No Visitor Login</h3><p class="text-xs text-slate-400 leading-relaxed">Clients and testers report in one click. No accounts, no onboarding.</p></div>
+      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-5"><div class="h-9 w-9 rounded-lg bg-emerald-500/10 text-emerald-300 flex items-center justify-center mb-3 text-lg" aria-hidden="true">🐞</div><h3 class="text-sm font-semibold text-white mb-1">Screenshot + Console Errors</h3><p class="text-xs text-slate-400 leading-relaxed">Every report includes a screenshot, page URL, screen size, and recent JS console errors.</p></div>
+      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-5"><div class="h-9 w-9 rounded-lg bg-emerald-500/10 text-emerald-300 flex items-center justify-center mb-3 text-lg" aria-hidden="true">💬</div><h3 class="text-sm font-semibold text-white mb-1">Slack & Telegram</h3><p class="text-xs text-slate-400 leading-relaxed">Alerts land where your team already works. Webhooks work too.</p></div>
+      <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 p-5"><div class="h-9 w-9 rounded-lg bg-emerald-500/10 text-emerald-300 flex items-center justify-center mb-3 text-lg" aria-hidden="true">🎯</div><h3 class="text-sm font-semibold text-white mb-1">No Bloated Dashboard</h3><p class="text-xs text-slate-400 leading-relaxed">Skip the heavy tools. Pay a fraction of Marker.io's price.</p></div>
     </div>
   </section>
 
-  <!-- Waitlist Section with Embedded Tally Form -->
-  <section id="waitlist" class="max-w-3xl mx-auto px-4 pt-8 pb-20">
-    <div class="rounded-2xl border border-emerald-500/30 bg-slate-900/80 p-5 sm:p-8 shadow-2xl">
+  <section id="how" class="max-w-5xl mx-auto px-4 py-10">
+    <h2 class="text-2xl sm:text-3xl font-bold text-white text-center mb-8">How it works</h2>
+    <ol class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <li class="rounded-xl border border-slate-800 bg-slate-900/50 p-5"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-slate-950 font-bold text-sm mb-3">1</span><h3 class="text-sm font-semibold text-white mb-1">Paste one script tag</h3><p class="text-xs text-slate-400 leading-relaxed">Add the under-15KB snippet to your client's site.</p></li>
+      <li class="rounded-xl border border-slate-800 bg-slate-900/50 p-5"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-slate-950 font-bold text-sm mb-3">2</span><h3 class="text-sm font-semibold text-white mb-1">Client clicks and reports</h3><p class="text-xs text-slate-400 leading-relaxed">They type a quick note. No login needed.</p></li>
+      <li class="rounded-xl border border-slate-800 bg-slate-900/50 p-5"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-slate-950 font-bold text-sm mb-3">3</span><h3 class="text-sm font-semibold text-white mb-1">You get the full context</h3><p class="text-xs text-slate-400 leading-relaxed">Screenshot, URL, screen size and console errors arrive in Slack or Telegram.</p></li>
+    </ol>
+    <div class="text-center mt-8"><a href="#waitlist" class="inline-block px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">Join the Waitlist →</a></div>
+  </section>
+
+  <section id="waitlist" class="max-w-3xl mx-auto px-4 pt-10 pb-16">
+    <div class="rounded-2xl border border-emerald-500/30 bg-slate-900/80 p-5 sm:p-8 shadow-2xl shadow-emerald-500/5">
       <div class="text-center mb-6">
-        <h2 class="text-2xl font-bold text-white mb-2">Join the Founding Beta (50% Off for Life)</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Join the Founding Beta (50% Off for Life)</h2>
         <p class="text-sm text-slate-300">
           First 20 agencies &amp; indie devs lock in <strong class="text-emerald-300">$9.5/month forever</strong> (regular $19/mo). Takes 30 seconds:
         </p>
@@ -155,6 +178,44 @@
       </p>
     </div>
   </section>
+
+  <section id="faq" class="max-w-3xl mx-auto px-4 pb-16">
+    <h2 class="text-2xl sm:text-3xl font-bold text-white text-center mb-8">Frequently asked questions</h2>
+    <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">Do my clients or testers need to log in?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">No. Visitors click the floating button and send a report. No account, no login.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">What does each report include?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">A screenshot, the exact page URL, screen size, and recent JavaScript console errors, plus the note your client typed.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">How big is the script?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">Under 15KB, added with one script tag, so it will not slow your client's site.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">Where do reports go?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">Straight to Slack or Telegram, or any webhook.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">What sites does it work on?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">React, Vue, Next, WordPress, or plain HTML. If you can add a script tag, it works.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">What is the founding beta offer?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">The first 20 agencies and indie devs get 50% off for life: $9.5/month instead of the regular $19/month. Join the waitlist to claim it.</p>
+        </details>
+    </div>
+  </section>
+  </main>
+
+  <footer class="border-t border-slate-800 py-8">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2"><span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500 text-slate-950 font-extrabold text-[10px]">PB</span><span>PeekBug &copy; 2026</span></div>
+      <nav class="flex gap-4" aria-label="Footer"><a href="#demo" class="hover:text-white">Live Demo</a><a href="#how" class="hover:text-white">How it works</a><a href="#faq" class="hover:text-white">FAQ</a><a href="#waitlist" class="hover:text-white">Waitlist</a></nav>
+    </div>
+  </footer>
 
   <!-- Floating Widget (Bottom Right) -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
