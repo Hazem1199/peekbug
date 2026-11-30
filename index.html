@@ -17,7 +17,7 @@
   <meta name="twitter:description" content="One script tag, under 15KB, no visitor login. Bug reports with screenshot and console errors in Slack or Telegram." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='800' text-anchor='middle' fill='%23020617' font-family='sans-serif'%3EPB%3C/text%3E%3C/svg%3E" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PeekBug", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://peekbug.vercel.app/", "description": "A 1-line feedback widget under 15KB. Clients report bugs in one click and you get the screenshot, URL, screen size and console errors in Slack or Telegram. No visitor login.", "offers": {"@type": "Offer", "price": "9.50", "priceCurrency": "USD", "description": "Founding beta price per month, 50% off the regular $19/month"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do my clients or testers need to log in?", "acceptedAnswer": {"@type": "Answer", "text": "No. Visitors click the floating button and send a report. No account, no login."}}, {"@type": "Question", "name": "What does each report include?", "acceptedAnswer": {"@type": "Answer", "text": "A screenshot, the exact page URL, screen size, and recent JavaScript console errors, plus the note your client typed."}}, {"@type": "Question", "name": "How big is the script?", "acceptedAnswer": {"@type": "Answer", "text": "Under 15KB, added with one script tag, so it will not slow your client's site."}}, {"@type": "Question", "name": "Where do reports go?", "acceptedAnswer": {"@type": "Answer", "text": "Straight to Slack or Telegram, or any webhook."}}, {"@type": "Question", "name": "What sites does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "React, Vue, Next, WordPress, or plain HTML. If you can add a script tag, it works."}}, {"@type": "Question", "name": "What is the founding beta offer?", "acceptedAnswer": {"@type": "Answer", "text": "The first 20 agencies and indie devs get 50% off for life: $9.5/month instead of the regular $19/month. Join the waitlist to claim it."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do my clients or testers need to log in?", "acceptedAnswer": {"@type": "Answer", "text": "No. Visitors click the floating button and send a report. No account, no login."}}, {"@type": "Question", "name": "What does each report include?", "acceptedAnswer": {"@type": "Answer", "text": "A screenshot, the exact page URL, screen size, and recent JavaScript console errors, plus the note your client typed."}}, {"@type": "Question", "name": "How big is the script?", "acceptedAnswer": {"@type": "Answer", "text": "Target: under 15KB, added with one script tag, so it will not slow your client's site."}}, {"@type": "Question", "name": "Where do reports go?", "acceptedAnswer": {"@type": "Answer", "text": "Straight to Slack or Telegram, or any webhook."}}, {"@type": "Question", "name": "What sites does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "The goal is React, Vue, Next, WordPress, or plain HTML. If you can add a script tag, it should work. PeekBug is still in development."}}, {"@type": "Question", "name": "What is the founding beta offer?", "acceptedAnswer": {"@type": "Answer", "text": "The first 20 agencies and indie devs get 50% off for life: $9.5/month instead of the regular $19/month. Join the waitlist to claim it. The product is in development, so spots open when the beta starts."}}]}</script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,27 +51,26 @@
   <section class="hero-glow">
    <div class="max-w-5xl mx-auto px-4 pt-14 pb-10 text-center">
     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 mb-6">
-      Founding Beta · 50% Lifetime Discount ($9.5/mo instead of $19)
+      In development · Founding Beta · 50% Lifetime Discount ($9.5/mo instead of $19)
     </span>
     <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.1] max-w-3xl mx-auto mb-5">
       Stop chasing client screenshots over <span class="text-emerald-400">WhatsApp &amp; email.</span>
     </h1>
     <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-      Paste one <code class="text-emerald-300 font-mono text-sm">&lt;script&gt;</code> tag (&lt;15KB). Clients click once to report a bug, no login needed. You get the <strong class="text-white font-semibold">screenshot, exact URL, screen size, and console errors</strong> straight in Slack or Telegram.
+      PeekBug is in development. The plan: paste one <code class="text-emerald-300 font-mono text-sm">&lt;script&gt;</code> tag (&lt;15KB). Clients click once to report a bug, no login needed. You get the <strong class="text-white font-semibold">screenshot, exact URL, screen size, and console errors</strong> straight in Slack or Telegram.
     </p>
     <div class="flex flex-wrap items-center justify-center gap-3">
       <a href="#waitlist" class="inline-block px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">Claim 50% Lifetime Discount →</a>
-      <button id="btn-hero-try" type="button" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-medium text-sm transition">Try the Widget Now</button>
+      <button id="btn-hero-try" type="button" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-medium text-sm transition">Try the Concept Demo</button>
     </div>
-    <p class="text-xs text-slate-500 mt-4">Free to join the waitlist. First 20 spots get the lifetime price.</p>
+    <p class="text-xs text-slate-500 mt-4">Free to join the waitlist. First 20 spots get the lifetime price. The product is in development.</p>
    </div>
   </section>
 
-  <!-- Social proof placeholder: replace with real logos/quotes once available -->
-  <section class="max-w-5xl mx-auto px-4 pb-4" aria-label="Social proof">
-    <div class="rounded-xl border border-dashed border-slate-700 bg-slate-900/30 p-5 text-center">
-      <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">[PLACEHOLDER] Trusted by agencies &amp; indie devs</p>
-      <p class="text-sm text-slate-500">Logos and testimonials will appear here once beta users approve them. [Waitlist count: XX]</p>
+  <section class="max-w-5xl mx-auto px-4 pb-4" aria-label="Founding beta">
+    <div class="rounded-xl border border-emerald-700/40 bg-slate-900/30 p-5 text-center">
+      <p class="text-xs uppercase tracking-wider text-emerald-300 mb-2">Founding beta opens soon</p>
+      <p class="text-sm text-slate-300">20 founding spots at $9.5/mo for life.</p>
     </div>
   </section>
 
@@ -80,11 +79,11 @@
     <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-7">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
         <div>
-          <h2 class="text-lg font-bold text-white">Try it in 5 seconds</h2>
+          <h2 class="text-lg font-bold text-white">Concept preview: try it in 5 seconds</h2>
           <p class="text-xs sm:text-sm text-slate-400">Submit a test note using the floating button and watch the Slack/Telegram alert appear live on the right.</p>
         </div>
         <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300">
-          &lt;script src="cdn.peekbug.dev/w.js" defer&gt;&lt;/script&gt;
+          &lt;script src="..."&gt;&lt;/script&gt; (shared at launch)
         </span>
       </div>
 
@@ -192,7 +191,7 @@
         </details>
         <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">How big is the script?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
-          <p class="text-sm text-slate-400 mt-3 leading-relaxed">Under 15KB, added with one script tag, so it will not slow your client's site.</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">Target: under 15KB, added with one script tag, so it will not slow your client's site.</p>
         </details>
         <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">Where do reports go?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
@@ -200,11 +199,11 @@
         </details>
         <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">What sites does it work on?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
-          <p class="text-sm text-slate-400 mt-3 leading-relaxed">React, Vue, Next, WordPress, or plain HTML. If you can add a script tag, it works.</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">The goal is React, Vue, Next, WordPress, or plain HTML. If you can add a script tag, it should work. PeekBug is still in development.</p>
         </details>
         <details class="group rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-white">What is the founding beta offer?<span class="text-emerald-400 transition group-open:rotate-45 text-lg leading-none" aria-hidden="true">+</span></summary>
-          <p class="text-sm text-slate-400 mt-3 leading-relaxed">The first 20 agencies and indie devs get 50% off for life: $9.5/month instead of the regular $19/month. Join the waitlist to claim it.</p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">The first 20 agencies and indie devs get 50% off for life: $9.5/month instead of the regular $19/month. Join the waitlist to claim it. The product is in development, so spots open when the beta starts.</p>
         </details>
     </div>
   </section>
